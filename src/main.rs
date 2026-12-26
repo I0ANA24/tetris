@@ -24,7 +24,7 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let board = Board::new();
+    let mut board = Board::new();
     let mut piece = Piece::new(TetrominoKind::T);
     let mut timer = GravityTimer::new();
 
@@ -35,6 +35,9 @@ async fn main() {
 
             if board.is_valid_position(&moved_piece) {
                 piece = moved_piece;
+            } else {
+                board.lock_piece(&piece);
+                piece = Piece::new(TetrominoKind::S);
             }
         }
 
