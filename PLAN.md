@@ -29,21 +29,21 @@ Each feature is a separate branch, merged into `main` through a pull request.
 ## Phase 0: Foundation
 
 ### 0. `chore/project-setup`
-- [ ] `cargo new`, add the `macroquad` dependency, `.gitignore`
-- [ ] A window that clears to a background color every frame
+- [x] `cargo new`, add the `macroquad` dependency, `.gitignore`
+- [x] A window that clears to a background color every frame
 - **Done when:** `cargo run` opens a window
 - **Learn:** Cargo, `Cargo.toml`, `async fn main`, the `#[macroquad::main]` attribute, the frame loop
 
 ### 1. `chore/ci` *(optional)*
-- [ ] GitHub Actions workflow running `cargo fmt --check`, `cargo clippy`, `cargo test` on every PR
+- [x] GitHub Actions workflow running `cargo fmt --check`, `cargo clippy`, `cargo test` on every PR
 - **Learn:** CI, and why checks are automated
 
 ## Phase 1: Playfield and pieces (nothing moves yet)
 
 ### 2. `feature/board-grid`
-- [ ] `Board` struct with a 10×20 grid of cells (`Option<Color>` or a `Cell` enum)
-- [ ] Constants for board and cell sizes
-- [ ] Draw the empty grid
+- [x] `Board` struct with a 10×20 grid of cells (`Option<Color>` or a `Cell` enum)
+- [x] Constants for board and cell sizes
+- [x] Draw the empty grid
 - **Learn:** structs, arrays / `Vec`, `const`, `impl` blocks
 
 ### 3. `feature/tetromino-shapes`
