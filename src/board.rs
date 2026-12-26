@@ -39,6 +39,12 @@ impl Board {
         true
     }
 
+    pub fn lock_piece(&mut self, piece: &Piece) {
+        for (col, row) in piece.cells() {
+            self.cells[row as usize][col as usize] = Some(piece.color());
+        }
+    }
+
     pub fn draw(&self) {
         for (row, line) in self.cells.iter().enumerate() {
             for (col, cell) in line.iter().enumerate() {
@@ -121,5 +127,24 @@ mod tests {
         let piece = Piece::new(TetrominoKind::O);
         board.cells[1][4] = Some(RED);
         assert!(!board.is_valid_position(&piece));
+    }
+
+    #[test]
+    fn locked_piece_colors_its_cells() {
+        let mut board = Board::new();
+        let piece = Piece::new(TetrominoKind::O);
+        board.lock_piece(&piece);
+
+        for (col, row) in [(3, 0), (4, 0), (3, 1), (4, 1)] {
+            assert_eq!(board.cells[row][col], Some(piece.color()));
+        }
+    }
+
+    #[test]
+    fn locking_a_piece_leaves_other_cells_free() {
+        let mut board = Board::new();
+        board.lock_piece(&Piece::new(TetrominoKind::O));
+        assert!(board.is_cell_free(2, 0));
+        assert!(board.is_cell_free(3, 2));
     }
 }

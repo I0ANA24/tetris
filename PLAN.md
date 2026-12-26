@@ -73,7 +73,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** `Option` and `.get()` for safe indexing, `i32` vs `usize` and casting
 
 ### 8. `feature/lock-piece`
-- [ ] When the piece can't fall any further, write it into the board and spawn a new piece
+- [x] When the piece can't fall any further, write it into the board and spawn a new piece
 - **Learn:** mutating shared state, ownership of the active piece
 
 ### 9. `feature/keyboard-movement` ✅ *requirement*

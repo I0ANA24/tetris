@@ -1,3 +1,5 @@
+use macroquad::color::Color;
+
 use crate::board::{BOARD_WIDTH, draw_board_outline, draw_cell};
 use crate::tetromino::TetrominoKind;
 
@@ -17,6 +19,10 @@ impl Piece {
         }
     }
 
+    pub fn color(&self) -> Color {
+        self.kind.color()
+    }
+
     pub fn cells(&self) -> [(i32, i32); 4] {
         self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
     }
@@ -27,7 +33,7 @@ impl Piece {
 
     pub fn draw(&self) {
         for (col, row) in self.cells() {
-            draw_cell(col, row, self.kind.color());
+            draw_cell(col, row, self.color());
         }
         draw_board_outline();
     }
