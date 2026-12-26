@@ -58,7 +58,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** composing structs, borrowing (`&self` vs `&mut self`)
 
 ### 5. `refactor/split-into-modules`
-- [ ] Move the code into `board.rs`, `piece.rs`, `main.rs`, with no behavior change
+- [x] Move the code into `board.rs`, `piece.rs`, `main.rs`, with no behavior change
 - **Learn:** `mod`, `pub`, visibility; refactoring once the shape of the code is clear
 
 ## Phase 2: Core mechanics

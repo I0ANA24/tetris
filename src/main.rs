@@ -1,39 +1,14 @@
 mod board;
+mod piece;
 mod tetromino;
 
-use board::{BOARD_WIDTH, Board, draw_board_outline, draw_cell};
+use board::Board;
 use macroquad::prelude::*;
+use piece::Piece;
 use tetromino::TetrominoKind;
 
 const WINDOW_WIDTH: i32 = 700;
 const WINDOW_HEIGHT: i32 = 900;
-
-struct Piece {
-    kind: TetrominoKind,
-    col: i32,
-    row: i32,
-}
-
-impl Piece {
-    fn new(kind: TetrominoKind) -> Self {
-        Piece {
-            kind,
-            col: (BOARD_WIDTH as i32 - 4) / 2,
-            row: 0,
-        }
-    }
-
-    fn cells(&self) -> [(i32, i32); 4] {
-        self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
-    }
-
-    fn draw(&self) {
-        for (col, row) in self.cells() {
-            draw_cell(col, row, self.kind.color());
-        }
-        draw_board_outline();
-    }
-}
 
 fn window_conf() -> Conf {
     Conf {
@@ -55,16 +30,5 @@ async fn main() {
         board.draw();
         piece.draw();
         next_frame().await;
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn new_piece_spawns_at_top_center() {
-        let piece = Piece::new(TetrominoKind::O);
-        assert_eq!(piece.cells(), [(3, 0), (4, 0), (3, 1), (4, 1)]);
     }
 }
