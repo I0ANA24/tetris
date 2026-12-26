@@ -33,29 +33,41 @@ impl TetrominoKind {
     ];
 
     fn cells(self) -> [(i32, i32); 4] {
-          match self {
-              // █ █ █ █
-              TetrominoKind::I => [(0, 1), (1, 1), (2, 1), (3, 1)],
-              // █ █
-              // █ █
-              TetrominoKind::O => [(0, 0), (1, 0), (0, 1), (1, 1)],
-              // . █ .
-              // █ █ █
-              TetrominoKind::T => [(1, 0), (0, 1), (1, 1), (2, 1)],
-              // . █ █
-              // █ █ .
-              TetrominoKind::S => [(1, 0), (2, 0), (0, 1), (1, 1)],
-              // █ █ .
-              // . █ █
-              TetrominoKind::Z => [(0, 0), (1, 0), (1, 1), (2, 1)],
-              // █ . .
-              // █ █ █
-              TetrominoKind::J => [(0, 0), (0, 1), (1, 1), (2, 1)],
-              // . . █
-              // █ █ █
-              TetrominoKind::L => [(2, 0), (0, 1), (1, 1), (2, 1)],
-          }
-      }
+        match self {
+            // █ █ █ █
+            TetrominoKind::I => [(0, 1), (1, 1), (2, 1), (3, 1)],
+            // █ █
+            // █ █
+            TetrominoKind::O => [(0, 0), (1, 0), (0, 1), (1, 1)],
+            // . █ .
+            // █ █ █
+            TetrominoKind::T => [(1, 0), (0, 1), (1, 1), (2, 1)],
+            // . █ █
+            // █ █ .
+            TetrominoKind::S => [(1, 0), (2, 0), (0, 1), (1, 1)],
+            // █ █ .
+            // . █ █
+            TetrominoKind::Z => [(0, 0), (1, 0), (1, 1), (2, 1)],
+            // █ . .
+            // █ █ █
+            TetrominoKind::J => [(0, 0), (0, 1), (1, 1), (2, 1)],
+            // . . █
+            // █ █ █
+            TetrominoKind::L => [(2, 0), (0, 1), (1, 1), (2, 1)],
+        }
+    }
+
+    fn color(self) -> Color {
+        match self {
+            TetrominoKind::I => SKYBLUE,
+            TetrominoKind::O => YELLOW,
+            TetrominoKind::T => PURPLE,
+            TetrominoKind::S => GREEN,
+            TetrominoKind::Z => RED,
+            TetrominoKind::J => BLUE,
+            TetrominoKind::L => ORANGE,
+        }
+    }
 }
 
 struct Board {
