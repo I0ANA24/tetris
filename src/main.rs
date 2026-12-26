@@ -10,6 +10,29 @@ const CELL_SIZE: f32 = 30.0;
 const BOARD_X: f32 = 50.0;
 const BOARD_Y: f32 = 60.0;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum TetrominoKind {
+    I,
+    O,
+    T,
+    S,
+    Z,
+    J,
+    L,
+}
+
+impl TetrominoKind {
+    const ALL: [TetrominoKind; 7] = [
+        TetrominoKind::I,
+        TetrominoKind::O,
+        TetrominoKind::T,
+        TetrominoKind::S,
+        TetrominoKind::Z,
+        TetrominoKind::J,
+        TetrominoKind::L,
+    ];
+}
+
 struct Board {
     cells: [[Option<Color>; BOARD_WIDTH]; BOARD_HEIGHT],
 }
