@@ -1,4 +1,5 @@
 mod board;
+mod gravity;
 mod piece;
 mod tetromino;
 
