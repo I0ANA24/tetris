@@ -41,9 +41,9 @@ Each feature is a separate branch, merged into `main` through a pull request.
 ## Phase 1: Playfield and pieces (nothing moves yet)
 
 ### 2. `feature/board-grid`
-- [ ] `Board` struct with a 10×20 grid of cells (`Option<Color>` or a `Cell` enum)
-- [ ] Constants for board and cell sizes
-- [ ] Draw the empty grid
+- [x] `Board` struct with a 10×20 grid of cells (`Option<Color>` or a `Cell` enum)
+- [x] Constants for board and cell sizes
+- [x] Draw the empty grid
 - **Learn:** structs, arrays / `Vec`, `const`, `impl` blocks
 
 ### 3. `feature/tetromino-shapes`
