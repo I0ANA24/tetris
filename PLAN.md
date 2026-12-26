@@ -54,7 +54,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 
 ### 4. `feature/spawn-and-draw-piece`
 - [x] Active `Piece` struct (kind, position)
-- [ ] Spawns at the top center, drawn on the board
+- [x] Spawns at the top center, drawn on the board
 - **Learn:** composing structs, borrowing (`&self` vs `&mut self`)
 
 ### 5. `refactor/split-into-modules`
