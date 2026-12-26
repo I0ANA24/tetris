@@ -92,6 +92,12 @@ impl Piece {
     fn cells(&self) -> [(i32, i32); 4] {
         self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
     }
+
+    fn draw(&self) {
+        for (col, row) in self.cells() {
+            draw_cell(col, row, self.kind.color());
+        }
+    }
 }
 
 fn draw_cell(col: i32, row: i32, color: Color) {
