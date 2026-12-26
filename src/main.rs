@@ -10,8 +10,6 @@ const CELL_SIZE: f32 = 30.0;
 const BOARD_X: f32 = 50.0;
 const BOARD_Y: f32 = 60.0;
 
-// TODO: remove once used in feature/spawn-and-draw-piece
-#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum TetrominoKind {
     I,
@@ -23,9 +21,9 @@ enum TetrominoKind {
     L,
 }
 
-// TODO: remove once used in feature/spawn-and-draw-piece
-#[allow(dead_code)]
 impl TetrominoKind {
+    // TODO: remove once used in feature/random-next-piece
+    #[allow(dead_code)]
     const ALL: [TetrominoKind; 7] = [
         TetrominoKind::I,
         TetrominoKind::O,
@@ -74,6 +72,46 @@ impl TetrominoKind {
     }
 }
 
+struct Piece {
+    kind: TetrominoKind,
+    col: i32,
+    row: i32,
+}
+
+impl Piece {
+    fn new(kind: TetrominoKind) -> Self {
+        Piece {
+            kind,
+            col: (BOARD_WIDTH as i32 - 4) / 2,
+            row: 0,
+        }
+    }
+
+    fn cells(&self) -> [(i32, i32); 4] {
+        self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
+    }
+
+    fn draw(&self) {
+        for (col, row) in self.cells() {
+            draw_cell(col, row, self.kind.color());
+        }
+        draw_board_outline();
+    }
+}
+
+fn draw_cell(col: i32, row: i32, color: Color) {
+    let x = BOARD_X + col as f32 * CELL_SIZE;
+    let y = BOARD_Y + row as f32 * CELL_SIZE;
+    draw_rectangle(x, y, CELL_SIZE, CELL_SIZE, color);
+    draw_rectangle_lines(x, y, CELL_SIZE, CELL_SIZE, 1.0, DARKGRAY);
+}
+
+fn draw_board_outline() {
+    let width = BOARD_WIDTH as f32 * CELL_SIZE;
+    let height = BOARD_HEIGHT as f32 * CELL_SIZE;
+    draw_rectangle_lines(BOARD_X, BOARD_Y, width, height, 2.0, WHITE);
+}
+
 struct Board {
     cells: [[Option<Color>; BOARD_WIDTH]; BOARD_HEIGHT],
 }
@@ -86,25 +124,13 @@ impl Board {
     }
 
     fn draw(&self) {
-        let width = BOARD_WIDTH as f32 * CELL_SIZE;
-        let height = BOARD_HEIGHT as f32 * CELL_SIZE;
-
-        draw_rectangle(BOARD_X, BOARD_Y, width, height, BLACK);
-
         for (row, line) in self.cells.iter().enumerate() {
             for (col, cell) in line.iter().enumerate() {
-                let x = BOARD_X + col as f32 * CELL_SIZE;
-                let y = BOARD_Y + row as f32 * CELL_SIZE;
-
-                if let Some(color) = cell {
-                    draw_rectangle(x, y, CELL_SIZE, CELL_SIZE, *color);
-                }
-
-                draw_rectangle_lines(x, y, CELL_SIZE, CELL_SIZE, 1.0, DARKGRAY);
+                draw_cell(col as i32, row as i32, cell.unwrap_or(BLACK));
             }
         }
 
-        draw_rectangle_lines(BOARD_X, BOARD_Y, width, height, 2.0, WHITE);
+        draw_board_outline();
     }
 }
 
@@ -121,10 +147,12 @@ fn window_conf() -> Conf {
 #[macroquad::main(window_conf)]
 async fn main() {
     let board = Board::new();
+    let piece = Piece::new(TetrominoKind::T);
 
     loop {
         clear_background(DARKGRAY);
         board.draw();
+        piece.draw();
         next_frame().await;
     }
 }
@@ -167,5 +195,11 @@ mod tests {
                 assert_ne!(a.color(), b.color(), "{:?} and {:?} share a color", a, b);
             }
         }
+    }
+
+    #[test]
+    fn new_piece_spawns_at_top_center() {
+        let piece = Piece::new(TetrominoKind::O);
+        assert_eq!(piece.cells(), [(3, 0), (4, 0), (3, 1), (4, 1)]);
     }
 }

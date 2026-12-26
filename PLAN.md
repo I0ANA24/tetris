@@ -53,8 +53,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** enums, `match`, `#[cfg(test)]`, `#[test]`
 
 ### 4. `feature/spawn-and-draw-piece`
-- [ ] Active `Piece` struct (kind, position, rotation)
-- [ ] Spawns at the top center, drawn on the board
+- [x] Active `Piece` struct (kind, position)
+- [x] Spawns at the top center, drawn on the board
 - **Learn:** composing structs, borrowing (`&self` vs `&mut self`)
 
 ### 5. `refactor/split-into-modules`
