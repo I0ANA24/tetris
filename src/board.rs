@@ -18,6 +18,14 @@ impl Board {
         }
     }
 
+    fn is_cell_free(&self, col: i32, row: i32) -> bool {
+        if !(0..BOARD_WIDTH as i32).contains(&col) || !(0..BOARD_HEIGHT as i32).contains(&row) {
+            return false;
+        }
+
+        self.cells[row as usize][col as usize].is_none()
+    }
+
     pub fn draw(&self) {
         for (row, line) in self.cells.iter().enumerate() {
             for (col, cell) in line.iter().enumerate() {
@@ -40,4 +48,35 @@ pub fn draw_board_outline() {
     let width = BOARD_WIDTH as f32 * CELL_SIZE;
     let height = BOARD_HEIGHT as f32 * CELL_SIZE;
     draw_rectangle_lines(BOARD_X, BOARD_Y, width, height, 2.0, WHITE);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const LAST_COL: i32 = BOARD_WIDTH as i32 - 1;
+    const LAST_ROW: i32 = BOARD_HEIGHT as i32 - 1;
+
+    #[test]
+    fn cells_inside_an_empty_board_are_free() {
+        let board = Board::new();
+        assert!(board.is_cell_free(0, 0));
+        assert!(board.is_cell_free(LAST_COL, LAST_ROW));
+    }
+
+    #[test]
+    fn cells_outside_the_board_are_not_free() {
+        let board = Board::new();
+        assert!(!board.is_cell_free(-1, 0));
+        assert!(!board.is_cell_free(LAST_COL + 1, 0));
+        assert!(!board.is_cell_free(0, -1));
+        assert!(!board.is_cell_free(0, LAST_ROW + 1));
+    }
+
+    #[test]
+    fn occupied_cell_is_not_free() {
+        let mut board = Board::new();
+        board.cells[5][3] = Some(RED);
+        assert!(!board.is_cell_free(3, 5));
+    }
 }
