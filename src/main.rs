@@ -94,8 +94,8 @@ impl Piece {
     fn draw(&self) {
         for (col, row) in self.cells() {
             draw_cell(col, row, self.kind.color());
-            draw_board_outline();
         }
+        draw_board_outline();
     }
 }
 
