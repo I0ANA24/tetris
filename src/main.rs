@@ -196,4 +196,10 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn new_piece_spawns_at_top_center() {
+        let piece = Piece::new(TetrominoKind::O);
+        assert_eq!(piece.cells(), [(3, 0), (4, 0), (3, 1), (4, 1)]);
+    }
 }
