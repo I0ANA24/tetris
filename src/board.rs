@@ -1,3 +1,4 @@
+use crate::piece::Piece;
 use macroquad::prelude::*;
 
 pub const BOARD_WIDTH: usize = 10;
@@ -24,6 +25,18 @@ impl Board {
         }
 
         self.cells[row as usize][col as usize].is_none()
+    }
+
+    pub fn is_valid_position(&self, piece: &Piece) -> bool {
+        let piece_cells = piece.cells();
+
+        for (col, row) in piece_cells {
+            if !self.is_cell_free(col, row) {
+                return false;
+            }
+        }
+
+        true
     }
 
     pub fn draw(&self) {
@@ -53,6 +66,7 @@ pub fn draw_board_outline() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::tetromino::TetrominoKind;
 
     const LAST_COL: i32 = BOARD_WIDTH as i32 - 1;
     const LAST_ROW: i32 = BOARD_HEIGHT as i32 - 1;
@@ -78,5 +92,34 @@ mod tests {
         let mut board = Board::new();
         board.cells[5][3] = Some(RED);
         assert!(!board.is_cell_free(3, 5));
+    }
+
+    #[test]
+    fn new_piece_is_in_a_valid_position() {
+        let board = Board::new();
+        let piece = Piece::new(TetrominoKind::O);
+        assert!(board.is_valid_position(&piece));
+    }
+
+    #[test]
+    fn piece_below_the_floor_is_not_valid() {
+        let board = Board::new();
+        let mut piece = Piece::new(TetrominoKind::O);
+
+        for _ in 0..BOARD_HEIGHT - 2 {
+            piece.move_down();
+        }
+        assert!(board.is_valid_position(&piece));
+
+        piece.move_down();
+        assert!(!board.is_valid_position(&piece));
+    }
+
+    #[test]
+    fn piece_over_an_occupied_cell_is_not_valid() {
+        let mut board = Board::new();
+        let piece = Piece::new(TetrominoKind::O);
+        board.cells[1][4] = Some(RED);
+        assert!(!board.is_valid_position(&piece));
     }
 }

@@ -16,7 +16,7 @@ impl Piece {
         }
     }
 
-    fn cells(&self) -> [(i32, i32); 4] {
+    pub fn cells(&self) -> [(i32, i32); 4] {
         self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
     }
 
