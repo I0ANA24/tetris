@@ -20,6 +20,10 @@ impl Piece {
         self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
     }
 
+    pub fn move_down(&mut self) {
+        self.row += 1;
+    }
+
     pub fn draw(&self) {
         for (col, row) in self.cells() {
             draw_cell(col, row, self.kind.color());
@@ -36,5 +40,12 @@ mod tests {
     fn new_piece_spawns_at_top_center() {
         let piece = Piece::new(TetrominoKind::O);
         assert_eq!(piece.cells(), [(3, 0), (4, 0), (3, 1), (4, 1)]);
+    }
+
+    #[test]
+    fn move_down_shifts_every_cell_one_row() {
+        let mut piece = Piece::new(TetrominoKind::O);
+        piece.move_down();
+        assert_eq!(piece.cells(), [(3, 1), (4, 1), (3, 2), (4, 2)]);
     }
 }
