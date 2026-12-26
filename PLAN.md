@@ -47,9 +47,9 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** structs, arrays / `Vec`, `const`, `impl` blocks
 
 ### 3. `feature/tetromino-shapes`
-- [ ] `enum TetrominoKind { I, O, T, S, Z, J, L }`
-- [ ] Cell layout and color for each kind
-- [ ] Unit tests
+- [x] `enum TetrominoKind { I, O, T, S, Z, J, L }`
+- [x] Cell layout and color for each kind
+- [x] Unit tests
 - **Learn:** enums, `match`, `#[cfg(test)]`, `#[test]`
 
 ### 4. `feature/spawn-and-draw-piece`
