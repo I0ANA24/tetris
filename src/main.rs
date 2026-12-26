@@ -10,6 +10,8 @@ const CELL_SIZE: f32 = 30.0;
 const BOARD_X: f32 = 50.0;
 const BOARD_Y: f32 = 60.0;
 
+// TODO: remove once used in feature/spawn-and-draw-piece
+#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum TetrominoKind {
     I,
@@ -21,6 +23,8 @@ enum TetrominoKind {
     L,
 }
 
+// TODO: remove once used in feature/spawn-and-draw-piece
+#[allow(dead_code)]
 impl TetrominoKind {
     const ALL: [TetrominoKind; 7] = [
         TetrominoKind::I,
