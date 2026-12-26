@@ -69,7 +69,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 
 ### 7. `feature/collision-detection`
 - [x] `board.is_valid_position(&piece) -> bool`: walls, floor, occupied cells
-- [ ] Thorough unit tests
+- [x] Thorough unit tests
 - **Learn:** `Option` and `.get()` for safe indexing, `i32` vs `usize` and casting
 
 ### 8. `feature/lock-piece`

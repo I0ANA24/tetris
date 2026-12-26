@@ -1,6 +1,7 @@
 use crate::board::{BOARD_WIDTH, draw_board_outline, draw_cell};
 use crate::tetromino::TetrominoKind;
 
+#[derive(Clone, Copy)]
 pub struct Piece {
     kind: TetrominoKind,
     col: i32,
