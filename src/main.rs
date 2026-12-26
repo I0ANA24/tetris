@@ -1,8 +1,10 @@
 mod board;
+mod gravity;
 mod piece;
 mod tetromino;
 
 use board::Board;
+use gravity::GravityTimer;
 use macroquad::prelude::*;
 use piece::Piece;
 use tetromino::TetrominoKind;
@@ -23,9 +25,14 @@ fn window_conf() -> Conf {
 #[macroquad::main(window_conf)]
 async fn main() {
     let board = Board::new();
-    let piece = Piece::new(TetrominoKind::T);
+    let mut piece = Piece::new(TetrominoKind::T);
+    let mut timer = GravityTimer::new();
 
     loop {
+        if timer.tick(get_frame_time()) {
+            piece.move_down();
+        }
+
         clear_background(DARKGRAY);
         board.draw();
         piece.draw();

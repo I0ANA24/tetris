@@ -64,7 +64,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 ## Phase 2: Core mechanics
 
 ### 6. `feature/gravity`
-- [ ] The piece falls one row every N seconds (a timer that accumulates `get_frame_time()`)
+- [x] The piece falls one row every N seconds (a timer that accumulates `get_frame_time()`)
 - **Learn:** frame-independent timing, `f32`
 
 ### 7. `feature/collision-detection`
