@@ -10,6 +10,18 @@ const CELL_SIZE: f32 = 30.0;
 const BOARD_X: f32 = 40.0;
 const BOARD_Y: f32 = 50.0;
 
+struct Board {
+    cells: [[Option<Color>; BOARD_WIDTH]; BOARD_HEIGHT],
+}
+
+impl Board {
+    fn new() -> Self {
+        Board {
+            cells: [[None; BOARD_WIDTH]; BOARD_HEIGHT],
+        }
+    }
+}
+
 fn window_conf() -> Conf {
     Conf {
         window_title: "Tetris".to_owned(),
