@@ -31,6 +31,31 @@ impl TetrominoKind {
         TetrominoKind::J,
         TetrominoKind::L,
     ];
+
+    fn cells(self) -> [(i32, i32); 4] {
+          match self {
+              // █ █ █ █
+              TetrominoKind::I => [(0, 1), (1, 1), (2, 1), (3, 1)],
+              // █ █
+              // █ █
+              TetrominoKind::O => [(0, 0), (1, 0), (0, 1), (1, 1)],
+              // . █ .
+              // █ █ █
+              TetrominoKind::T => [(1, 0), (0, 1), (1, 1), (2, 1)],
+              // . █ █
+              // █ █ .
+              TetrominoKind::S => [(1, 0), (2, 0), (0, 1), (1, 1)],
+              // █ █ .
+              // . █ █
+              TetrominoKind::Z => [(0, 0), (1, 0), (1, 1), (2, 1)],
+              // █ . .
+              // █ █ █
+              TetrominoKind::J => [(0, 0), (0, 1), (1, 1), (2, 1)],
+              // . . █
+              // █ █ █
+              TetrominoKind::L => [(2, 0), (0, 1), (1, 1), (2, 1)],
+          }
+      }
 }
 
 struct Board {
