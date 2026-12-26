@@ -31,6 +31,14 @@ impl Piece {
         self.row += 1;
     }
 
+    pub fn move_left(&mut self) {
+        self.col -= 1;
+    }
+
+    pub fn move_right(&mut self) {
+        self.col += 1;
+    }
+
     pub fn draw(&self) {
         for (col, row) in self.cells() {
             draw_cell(col, row, self.color());
@@ -54,5 +62,19 @@ mod tests {
         let mut piece = Piece::new(TetrominoKind::O);
         piece.move_down();
         assert_eq!(piece.cells(), [(3, 1), (4, 1), (3, 2), (4, 2)]);
+    }
+
+    #[test]
+    fn move_left_shifts_every_cell_one_column() {
+        let mut piece = Piece::new(TetrominoKind::O);
+        piece.move_left();
+        assert_eq!(piece.cells(), [(2, 0), (3, 0), (2, 1), (3, 1)]);
+    }
+
+    #[test]
+    fn move_right_shifts_every_cell_one_column() {
+        let mut piece = Piece::new(TetrominoKind::O);
+        piece.move_right();
+        assert_eq!(piece.cells(), [(4, 0), (5, 0), (4, 1), (5, 1)]);
     }
 }
