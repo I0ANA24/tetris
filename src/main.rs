@@ -74,6 +74,26 @@ impl TetrominoKind {
     }
 }
 
+struct Piece {
+    kind: TetrominoKind,
+    col: i32,
+    row: i32,
+}
+
+impl Piece {
+    fn new(kind: TetrominoKind) -> Self {
+        Piece {
+            kind,
+            col: (BOARD_WIDTH as i32 - 4) / 2,
+            row: 0,
+        }
+    }
+
+    fn cells(&self) -> [(i32, i32); 4] {
+        self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
+    }
+}
+
 struct Board {
     cells: [[Option<Color>; BOARD_WIDTH]; BOARD_HEIGHT],
 }
