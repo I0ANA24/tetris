@@ -1,6 +1,7 @@
 use crate::board::{BOARD_WIDTH, draw_board_outline, draw_cell};
 use crate::tetromino::TetrominoKind;
 
+#[derive(Clone, Copy)]
 pub struct Piece {
     kind: TetrominoKind,
     col: i32,
@@ -16,7 +17,7 @@ impl Piece {
         }
     }
 
-    fn cells(&self) -> [(i32, i32); 4] {
+    pub fn cells(&self) -> [(i32, i32); 4] {
         self.kind.cells().map(|(c, r)| (self.col + c, self.row + r))
     }
 

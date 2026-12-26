@@ -68,8 +68,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** frame-independent timing, `f32`
 
 ### 7. `feature/collision-detection`
-- [ ] `board.is_valid_position(&piece) -> bool`: walls, floor, occupied cells
-- [ ] Thorough unit tests
+- [x] `board.is_valid_position(&piece) -> bool`: walls, floor, occupied cells
+- [x] Thorough unit tests
 - **Learn:** `Option` and `.get()` for safe indexing, `i32` vs `usize` and casting
 
 ### 8. `feature/lock-piece`

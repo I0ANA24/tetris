@@ -30,7 +30,12 @@ async fn main() {
 
     loop {
         if timer.tick(get_frame_time()) {
-            piece.move_down();
+            let mut moved_piece = piece;
+            moved_piece.move_down();
+
+            if board.is_valid_position(&moved_piece) {
+                piece = moved_piece;
+            }
         }
 
         clear_background(DARKGRAY);
