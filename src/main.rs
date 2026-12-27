@@ -24,17 +24,21 @@ fn window_conf() -> Conf {
 }
 
 fn handle_input(piece: &mut Piece, board: &Board) {
-    if is_key_pressed(KeyCode::Left) {
+    if is_key_pressed(KeyCode::A) || is_key_pressed(KeyCode::Left) {
         piece.try_move(Piece::move_left, board);
     }
 
-    if is_key_pressed(KeyCode::Right) {
+    if is_key_pressed(KeyCode::D) || is_key_pressed(KeyCode::Right) {
         piece.try_move(Piece::move_right, board);
+    }
+
+    if is_key_pressed(KeyCode::W) || is_key_pressed(KeyCode::Up) {
+        piece.try_move(Piece::rotate_clockwise, board);
     }
 }
 
 fn fall_speed_multiplier() -> f32 {
-    if is_key_down(KeyCode::Down) {
+    if is_key_down(KeyCode::S) || is_key_down(KeyCode::Down) {
         SOFT_DROP_MULTIPLIER
     } else {
         1.0
