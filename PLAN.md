@@ -95,8 +95,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 ## Phase 3: Scoring and side panels
 
 ### 12. `feature/scoring-multipliers` ✅ *requirement*
-- [ ] 1 line = 100, 2 = 300, 3 = 500, 4 = 800
-- [ ] Unit tests
+- [x] 1 line = 100, 2 = 300, 3 = 500, 4 = 800
+- [x] Unit tests
 - **Learn:** `match` on integers, keeping game rules separate from rendering
 
 ### 13. `feature/random-next-piece`
