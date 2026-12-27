@@ -55,6 +55,7 @@ async fn main() {
     let mut board = Board::new();
     let mut bag = PieceBag::new();
     let mut piece = Piece::new(bag.take_next());
+    let mut next_kind = bag.take_next();
     let mut timer = GravityTimer::new();
     let mut score = Score::new();
 
@@ -71,7 +72,8 @@ async fn main() {
                 println!("Score: {}", score.points());
             }
 
-            piece = Piece::new(bag.take_next());
+            piece = Piece::new(next_kind);
+            next_kind = bag.take_next();
         }
 
         clear_background(DARKGRAY);
