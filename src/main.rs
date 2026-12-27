@@ -11,6 +11,7 @@ use tetromino::TetrominoKind;
 
 const WINDOW_WIDTH: i32 = 700;
 const WINDOW_HEIGHT: i32 = 900;
+const SOFT_DROP_MULTIPLIER: f32 = 5.0;
 
 fn window_conf() -> Conf {
     Conf {
@@ -22,6 +23,24 @@ fn window_conf() -> Conf {
     }
 }
 
+fn handle_input(piece: &mut Piece, board: &Board) {
+    if is_key_pressed(KeyCode::Left) {
+        piece.try_move(Piece::move_left, board);
+    }
+
+    if is_key_pressed(KeyCode::Right) {
+        piece.try_move(Piece::move_right, board);
+    }
+}
+
+fn fall_speed_multiplier() -> f32 {
+    if is_key_down(KeyCode::Down) {
+        SOFT_DROP_MULTIPLIER
+    } else {
+        1.0
+    }
+}
+
 #[macroquad::main(window_conf)]
 async fn main() {
     let mut board = Board::new();
@@ -29,16 +48,12 @@ async fn main() {
     let mut timer = GravityTimer::new();
 
     loop {
-        if timer.tick(get_frame_time()) {
-            let mut moved_piece = piece;
-            moved_piece.move_down();
+        handle_input(&mut piece, &board);
 
-            if board.is_valid_position(&moved_piece) {
-                piece = moved_piece;
-            } else {
-                board.lock_piece(&piece);
-                piece = Piece::new(TetrominoKind::S);
-            }
+        let fall_seconds = get_frame_time() * fall_speed_multiplier();
+        if timer.tick(fall_seconds) && !piece.try_move(Piece::move_down, &board) {
+            board.lock_piece(&piece);
+            piece = Piece::new(TetrominoKind::S);
         }
 
         clear_background(DARKGRAY);

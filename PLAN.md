@@ -77,8 +77,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** mutating shared state, ownership of the active piece
 
 ### 9. `feature/keyboard-movement` ✅ *requirement*
-- [ ] ← / → move, ↓ soft drop
-- [ ] Every move is checked against collisions
+- [x] ← / → move, ↓ soft drop
+- [x] Every move is checked against collisions
 - **Learn:** `is_key_pressed` vs `is_key_down`, the "try the move, then validate it" pattern
 
 ### 10. `feature/rotation` ✅ *requirement*
