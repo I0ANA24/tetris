@@ -1,12 +1,14 @@
 mod board;
 mod gravity;
 mod piece;
+mod score;
 mod tetromino;
 
 use board::Board;
 use gravity::GravityTimer;
 use macroquad::prelude::*;
 use piece::Piece;
+use score::Score;
 use tetromino::TetrominoKind;
 
 const WINDOW_WIDTH: i32 = 700;
@@ -50,6 +52,7 @@ async fn main() {
     let mut board = Board::new();
     let mut piece = Piece::new(TetrominoKind::T);
     let mut timer = GravityTimer::new();
+    let mut score = Score::new();
 
     loop {
         handle_input(&mut piece, &board);
@@ -57,7 +60,13 @@ async fn main() {
         let fall_seconds = get_frame_time() * fall_speed_multiplier();
         if timer.tick(fall_seconds) && !piece.try_move(Piece::move_down, &board) {
             board.lock_piece(&piece);
-            board.clear_full_rows();
+
+            let cleared_rows = board.clear_full_rows();
+            score.add_cleared_rows(cleared_rows);
+            if cleared_rows > 0 {
+                println!("Score: {}", score.points());
+            }
+
             piece = Piece::new(TetrominoKind::S);
         }
 
