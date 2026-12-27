@@ -12,9 +12,7 @@ pub enum TetrominoKind {
 }
 
 impl TetrominoKind {
-    // TODO: remove once used in feature/random-next-piece
-    #[allow(dead_code)]
-    const ALL: [TetrominoKind; 7] = [
+    pub const ALL: [TetrominoKind; 7] = [
         TetrominoKind::I,
         TetrominoKind::O,
         TetrominoKind::T,

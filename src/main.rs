@@ -1,3 +1,4 @@
+mod bag;
 mod board;
 mod gravity;
 mod piece;
