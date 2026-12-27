@@ -1,6 +1,7 @@
 mod board;
 mod gravity;
 mod piece;
+mod score;
 mod tetromino;
 
 use board::Board;
