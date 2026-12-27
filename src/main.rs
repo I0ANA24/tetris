@@ -29,16 +29,9 @@ async fn main() {
     let mut timer = GravityTimer::new();
 
     loop {
-        if timer.tick(get_frame_time()) {
-            let mut moved_piece = piece;
-            moved_piece.move_down();
-
-            if board.is_valid_position(&moved_piece) {
-                piece = moved_piece;
-            } else {
-                board.lock_piece(&piece);
-                piece = Piece::new(TetrominoKind::S);
-            }
+        if timer.tick(get_frame_time()) && !piece.try_move(Piece::move_down, &board) {
+            board.lock_piece(&piece);
+            piece = Piece::new(TetrominoKind::S);
         }
 
         clear_background(DARKGRAY);

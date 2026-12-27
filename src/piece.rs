@@ -1,6 +1,6 @@
 use macroquad::color::Color;
 
-use crate::board::{BOARD_WIDTH, draw_board_outline, draw_cell};
+use crate::board::{BOARD_WIDTH, Board, draw_board_outline, draw_cell};
 use crate::tetromino::TetrominoKind;
 
 #[derive(Clone, Copy)]
@@ -37,6 +37,18 @@ impl Piece {
 
     pub fn move_right(&mut self) {
         self.col += 1;
+    }
+
+    pub fn try_move(&mut self, movement: fn(&mut Piece), board: &Board) -> bool {
+        let mut moved_piece = *self;
+        movement(&mut moved_piece);
+
+        if board.is_valid_position(&moved_piece) {
+            *self = moved_piece;
+            true
+        } else {
+            false
+        }
     }
 
     pub fn draw(&self) {
@@ -76,5 +88,19 @@ mod tests {
         let mut piece = Piece::new(TetrominoKind::O);
         piece.move_right();
         assert_eq!(piece.cells(), [(4, 0), (5, 0), (4, 1), (5, 1)]);
+    }
+
+    #[test]
+    fn try_move_is_rejected_at_the_left_wall() {
+        let board = Board::new();
+        let mut piece = Piece::new(TetrominoKind::O);
+
+        for _ in 0..3 {
+            assert!(piece.try_move(Piece::move_left, &board));
+        }
+
+        let cells_at_wall = piece.cells();
+        assert!(!piece.try_move(Piece::move_left, &board));
+        assert_eq!(piece.cells(), cells_at_wall);
     }
 }
