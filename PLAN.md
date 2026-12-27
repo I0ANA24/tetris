@@ -87,9 +87,9 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** coordinate transforms, wrap-around with `%`
 
 ### 11. `feature/line-clear`
-- [ ] Detect full rows, remove them, shift the rows above down
-- [ ] Return the number of lines cleared
-- [ ] Unit tests
+- [x] Detect full rows, remove them, shift the rows above down
+- [x] Return the number of lines cleared
+- [x] Unit tests
 - **Learn:** iterators (`iter().all()`, `retain`), test-driven thinking
 
 ## Phase 3: Scoring and side panels

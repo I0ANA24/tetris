@@ -57,6 +57,7 @@ async fn main() {
         let fall_seconds = get_frame_time() * fall_speed_multiplier();
         if timer.tick(fall_seconds) && !piece.try_move(Piece::move_down, &board) {
             board.lock_piece(&piece);
+            board.clear_full_rows();
             piece = Piece::new(TetrominoKind::S);
         }
 

@@ -39,6 +39,30 @@ impl Board {
         true
     }
 
+    pub fn is_row_full(&self, row: usize) -> bool {
+        self.cells[row].iter().all(|cell| cell.is_some())
+    }
+
+    pub fn clear_full_rows(&mut self) -> usize {
+        let mut cleared_rows = 0;
+
+        for row in 0..BOARD_HEIGHT {
+            if self.is_row_full(row) {
+                let mut current_row = row;
+
+                while current_row > 0 {
+                    self.cells[current_row] = self.cells[current_row - 1];
+                    current_row -= 1;
+                }
+
+                self.cells[0] = [None; BOARD_WIDTH];
+                cleared_rows += 1;
+            }
+        }
+
+        cleared_rows
+    }
+
     pub fn lock_piece(&mut self, piece: &Piece) {
         for (col, row) in piece.cells() {
             self.cells[row as usize][col as usize] = Some(piece.color());
@@ -146,5 +170,31 @@ mod tests {
         board.lock_piece(&Piece::new(TetrominoKind::O));
         assert!(board.is_cell_free(2, 0));
         assert!(board.is_cell_free(3, 2));
+    }
+
+    #[test]
+    fn row_with_a_gap_is_not_cleared() {
+        let mut board = Board::new();
+        board.cells[19] = [Some(RED); BOARD_WIDTH];
+        board.cells[19][4] = None;
+
+        assert_eq!(board.clear_full_rows(), 0);
+        assert_eq!(board.cells[19][0], Some(RED));
+    }
+
+    #[test]
+    fn clearing_rows_shifts_the_rows_above_down() {
+        let mut board = Board::new();
+        board.cells[16][5] = Some(GREEN);
+        board.cells[17] = [Some(RED); BOARD_WIDTH];
+        board.cells[18][3] = Some(BLUE);
+        board.cells[19] = [Some(RED); BOARD_WIDTH];
+
+        assert_eq!(board.clear_full_rows(), 2);
+
+        let mut expected = Board::new();
+        expected.cells[18][5] = Some(GREEN);
+        expected.cells[19][3] = Some(BLUE);
+        assert_eq!(board.cells, expected.cells);
     }
 }
