@@ -22,6 +22,15 @@ fn window_conf() -> Conf {
     }
 }
 
+fn handle_input(piece: &mut Piece, board: &Board) {
+    if is_key_pressed(KeyCode::Left) {
+        piece.try_move(Piece::move_left, board);
+    }
+    if is_key_pressed(KeyCode::Right) {
+        piece.try_move(Piece::move_right, board);
+    }
+}
+
 #[macroquad::main(window_conf)]
 async fn main() {
     let mut board = Board::new();
@@ -29,6 +38,7 @@ async fn main() {
     let mut timer = GravityTimer::new();
 
     loop {
+        handle_input(&mut piece, &board);
         if timer.tick(get_frame_time()) && !piece.try_move(Piece::move_down, &board) {
             board.lock_piece(&piece);
             piece = Piece::new(TetrominoKind::S);
