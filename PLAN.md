@@ -100,8 +100,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** `match` on integers, keeping game rules separate from rendering
 
 ### 13. `feature/random-next-piece`
-- [ ] 7-bag randomizer
-- [ ] "Next piece" slot
+- [x] 7-bag randomizer
+- [x] "Next piece" slot
 - **Learn:** `macroquad::rand`, shuffling, `VecDeque`
 
 ### 14. `feature/side-panel-next` ✅ *requirement*

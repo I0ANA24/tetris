@@ -1,19 +1,20 @@
+mod bag;
 mod board;
 mod gravity;
 mod piece;
 mod score;
 mod tetromino;
 
+use bag::PieceBag;
 use board::Board;
 use gravity::GravityTimer;
 use macroquad::prelude::*;
 use piece::Piece;
 use score::Score;
-use tetromino::TetrominoKind;
 
 const WINDOW_WIDTH: i32 = 700;
 const WINDOW_HEIGHT: i32 = 900;
-const SOFT_DROP_MULTIPLIER: f32 = 5.0;
+const SOFT_DROP_MULTIPLIER: f32 = 10.0;
 
 fn window_conf() -> Conf {
     Conf {
@@ -49,8 +50,12 @@ fn fall_speed_multiplier() -> f32 {
 
 #[macroquad::main(window_conf)]
 async fn main() {
+    rand::srand(macroquad::miniquad::date::now() as u64);
+
     let mut board = Board::new();
-    let mut piece = Piece::new(TetrominoKind::T);
+    let mut bag = PieceBag::new();
+    let mut piece = Piece::new(bag.take_next());
+    let mut next_kind = bag.take_next();
     let mut timer = GravityTimer::new();
     let mut score = Score::new();
 
@@ -67,7 +72,8 @@ async fn main() {
                 println!("Score: {}", score.points());
             }
 
-            piece = Piece::new(TetrominoKind::S);
+            piece = Piece::new(next_kind);
+            next_kind = bag.take_next();
         }
 
         clear_background(DARKGRAY);
