@@ -1,6 +1,7 @@
 use macroquad::rand::gen_range;
 
 use crate::tetromino::TetrominoKind;
+
 pub struct PieceBag {
     kinds: Vec<TetrominoKind>,
 }
