@@ -82,8 +82,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** `is_key_pressed` vs `is_key_down`, the "try the move, then validate it" pattern
 
 ### 10. `feature/rotation` ✅ *requirement*
-- [ ] ↑ (or X) rotates clockwise
-- [ ] The rotation is rejected if it collides
+- [x] ↑ (or X) rotates clockwise
+- [x] The rotation is rejected if it collides
 - **Learn:** coordinate transforms, wrap-around with `%`
 
 ### 11. `feature/line-clear`

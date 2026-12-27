@@ -60,6 +60,14 @@ impl TetrominoKind {
             TetrominoKind::L => ORANGE,
         }
     }
+
+    pub fn box_size(self) -> i32 {
+        match self {
+            TetrominoKind::I => 4,
+            TetrominoKind::O => 2,
+            _ => 3,
+        }
+    }
 }
 
 #[cfg(test)]
