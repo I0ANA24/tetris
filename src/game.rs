@@ -144,4 +144,14 @@ mod tests {
         game.toggle_pause();
         assert_eq!(game.state, GameState::Playing);
     }
+
+    #[test]
+    fn toggle_pause_does_nothing_when_the_game_is_over() {
+        let mut game = Game::new();
+        game.state = GameState::GameOver;
+
+        game.toggle_pause();
+
+        assert_eq!(game.state, GameState::GameOver);
+    }
 }
