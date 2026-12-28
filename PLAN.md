@@ -120,8 +120,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** state machines with enums
 
 ### 17. `feature/pause-resume` ✅ *requirement*
-- [ ] `P` toggles pause
-- [ ] Gravity stops, a "PAUSED" overlay is drawn
+- [x] `P` toggles pause
+- [x] Gravity stops, a "PAUSED" overlay is drawn
 - **Learn:** stopping updates while drawing still runs
 
 ### 18. `feature/game-over-restart`

@@ -3,6 +3,7 @@ use macroquad::prelude::*;
 use crate::bag::PieceBag;
 use crate::board::Board;
 use crate::gravity::GravityTimer;
+use crate::overlay::draw_overlay;
 use crate::panel::{draw_next_panel, draw_score_panel};
 use crate::piece::Piece;
 use crate::score::Score;
@@ -76,6 +77,12 @@ impl Game {
         self.piece.draw();
         draw_next_panel(self.next_kind);
         draw_score_panel(&self.score);
+
+        match self.state {
+            GameState::Playing => {}
+            GameState::Paused => draw_overlay("PAUSED"),
+            GameState::GameOver => draw_overlay("GAME OVER"),
+        }
     }
 
     fn handle_movement_input(&mut self) {
