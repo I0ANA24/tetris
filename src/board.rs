@@ -83,6 +83,10 @@ impl Board {
 pub fn draw_cell(col: i32, row: i32, color: Color) {
     let x = BOARD_X + col as f32 * CELL_SIZE;
     let y = BOARD_Y + row as f32 * CELL_SIZE;
+    draw_cell_at(x, y, color);
+}
+
+fn draw_cell_at(x: f32, y: f32, color: Color) {
     draw_rectangle(x, y, CELL_SIZE, CELL_SIZE, color);
     draw_rectangle_lines(x, y, CELL_SIZE, CELL_SIZE, 1.0, DARKGRAY);
 }
