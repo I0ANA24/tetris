@@ -135,7 +135,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - [ ] `feature/levels-speed`: the game speeds up every 10 lines
 - [ ] `feature/ghost-piece`: a preview of where the piece will land
 - [ ] `feature/wall-kicks`: rotation works next to walls
-- [ ] `docs/readme`: controls, screenshots, build instructions
+- [x] `docs/readme`: controls, screenshots, build instructions
 
 ---
 
