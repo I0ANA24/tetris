@@ -4,10 +4,10 @@ Each feature is a separate branch, merged into `main` through a pull request.
 
 ## Requirements (from the assignment)
 
-- [ ] Keyboard navigation for piece rotation and movement
-- [ ] Score multipliers for clearing multiple lines simultaneously
-- [ ] Game loop with pause/resume functionality
-- [ ] Side panels displaying the next upcoming piece and current score
+- [x] Keyboard navigation for piece rotation and movement
+- [x] Score multipliers for clearing multiple lines simultaneously
+- [x] Game loop with pause/resume functionality
+- [x] Side panels displaying the next upcoming piece and current score
 
 ## Workflow per branch
 
@@ -125,8 +125,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** stopping updates while drawing still runs
 
 ### 18. `feature/game-over-restart`
-- [ ] Game over when a new piece can't spawn
-- [ ] `R` starts a new game
+- [x] Game over when a new piece can't spawn
+- [x] `R` starts a new game
 - **Learn:** resetting state cleanly (`Game::new()`)
 
 ## Phase 5: Polish (optional, after all requirements are done)
