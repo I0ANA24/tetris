@@ -2,7 +2,7 @@ use crate::piece::Piece;
 use macroquad::prelude::*;
 
 pub const BOARD_WIDTH: usize = 10;
-const BOARD_HEIGHT: usize = 20;
+pub const BOARD_HEIGHT: usize = 20;
 
 pub const CELL_SIZE: f32 = 30.0;
 pub const BOARD_X: f32 = 50.0;

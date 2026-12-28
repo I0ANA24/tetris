@@ -2,6 +2,7 @@ mod bag;
 mod board;
 mod game;
 mod gravity;
+mod overlay;
 mod panel;
 mod piece;
 mod score;
