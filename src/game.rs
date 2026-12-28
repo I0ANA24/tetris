@@ -10,6 +10,14 @@ use crate::tetromino::TetrominoKind;
 
 const SOFT_DROP_MULTIPLIER: f32 = 10.0;
 
+enum GameState {
+    Playing,
+    #[allow(dead_code)] // used from feature/pause-resume
+    Paused,
+    #[allow(dead_code)] // used from feature/game-over-restart
+    GameOver,
+}
+
 pub struct Game {
     board: Board,
     bag: PieceBag,
@@ -17,6 +25,7 @@ pub struct Game {
     next_kind: TetrominoKind,
     timer: GravityTimer,
     score: Score,
+    state: GameState,
 }
 
 impl Game {
@@ -32,12 +41,19 @@ impl Game {
             next_kind,
             timer: GravityTimer::new(),
             score: Score::new(),
+            state: GameState::Playing,
         }
     }
 
     pub fn update(&mut self) {
-        self.handle_movement_input();
-        self.apply_gravity(get_frame_time() * fall_speed_multiplier());
+        match self.state {
+            GameState::Playing => {
+                self.handle_movement_input();
+                self.apply_gravity(get_frame_time() * fall_speed_multiplier());
+            }
+            GameState::Paused => {}
+            GameState::GameOver => {}
+        }
     }
 
     pub fn draw(&self) {
@@ -83,5 +99,23 @@ fn fall_speed_multiplier() -> f32 {
         SOFT_DROP_MULTIPLIER
     } else {
         1.0
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn piece_does_not_move_unless_playing() {
+        for state in [GameState::Paused, GameState::GameOver] {
+            let mut game = Game::new();
+            game.state = state;
+            let cells_before = game.piece.cells();
+
+            game.update();
+
+            assert_eq!(game.piece.cells(), cells_before);
+        }
     }
 }

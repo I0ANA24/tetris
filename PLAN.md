@@ -115,8 +115,8 @@ Each feature is a separate branch, merged into `main` through a pull request.
 ## Phase 4: Game loop states
 
 ### 16. `feature/game-state-machine`
-- [ ] `enum GameState { Playing, Paused, GameOver }`
-- [ ] Update and draw code `match` on the state
+- [x] `enum GameState { Playing, Paused, GameOver }`
+- [x] Update and draw code `match` on the state
 - **Learn:** state machines with enums
 
 ### 17. `feature/pause-resume` ✅ *requirement*
