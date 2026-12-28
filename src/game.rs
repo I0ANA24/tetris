@@ -10,11 +10,10 @@ use crate::tetromino::TetrominoKind;
 
 const SOFT_DROP_MULTIPLIER: f32 = 10.0;
 
+#[derive(Debug, PartialEq)]
 enum GameState {
     Playing,
-    #[allow(dead_code)] // used from feature/pause-resume
     Paused,
-    #[allow(dead_code)] // used from feature/game-over-restart
     GameOver,
 }
 
@@ -46,6 +45,14 @@ impl Game {
     }
 
     pub fn update(&mut self) {
+        if is_key_pressed(KeyCode::P) {
+            self.toggle_pause();
+        }
+
+        self.update_piece();
+    }
+
+    fn update_piece(&mut self) {
         match self.state {
             GameState::Playing => {
                 self.handle_movement_input();
@@ -54,6 +61,14 @@ impl Game {
             GameState::Paused => {}
             GameState::GameOver => {}
         }
+    }
+
+    fn toggle_pause(&mut self) {
+        self.state = match self.state {
+            GameState::Playing => GameState::Paused,
+            GameState::Paused => GameState::Playing,
+            GameState::GameOver => GameState::GameOver,
+        };
     }
 
     pub fn draw(&self) {
@@ -113,9 +128,20 @@ mod tests {
             game.state = state;
             let cells_before = game.piece.cells();
 
-            game.update();
+            game.update_piece();
 
             assert_eq!(game.piece.cells(), cells_before);
         }
+    }
+
+    #[test]
+    fn toggle_pause_switches_between_playing_and_paused() {
+        let mut game = Game::new();
+
+        game.toggle_pause();
+        assert_eq!(game.state, GameState::Paused);
+
+        game.toggle_pause();
+        assert_eq!(game.state, GameState::Playing);
     }
 }
