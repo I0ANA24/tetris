@@ -109,7 +109,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** reusing drawing code, layout math
 
 ### 15. `feature/side-panel-score` ✅ *requirement*
-- [ ] Show the score (and lines cleared) under the next-piece panel
+- [x] Show the score (and lines cleared) under the next-piece panel
 - **Learn:** `draw_text`, `format!`
 
 ## Phase 4: Game loop states
