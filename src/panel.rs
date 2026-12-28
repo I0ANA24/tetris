@@ -14,15 +14,7 @@ const TITLE_HEIGHT: f32 = 45.0;
 const TITLE_FONT_SIZE: f32 = 32.0;
 
 pub fn draw_next_panel(next_kind: TetrominoKind) {
-    draw_rectangle(PANEL_X, PANEL_Y, PANEL_WIDTH, PANEL_HEIGHT, BLACK);
-    draw_rectangle_lines(PANEL_X, PANEL_Y, PANEL_WIDTH, PANEL_HEIGHT, 2.0, WHITE);
-    draw_text(
-        "NEXT",
-        PANEL_X + PADDING,
-        PANEL_Y + 30.0,
-        TITLE_FONT_SIZE,
-        WHITE,
-    );
+    draw_panel_frame("NEXT", PANEL_Y, PANEL_HEIGHT);
 
     let cells = next_kind.cells();
     let piece_x = PANEL_X + centered_start(cells.map(|(col, _)| col), PANEL_WIDTH);
@@ -35,6 +27,12 @@ pub fn draw_next_panel(next_kind: TetrominoKind) {
         let y = piece_y + row as f32 * CELL_SIZE;
         draw_cell_at(x, y, next_kind.color());
     }
+}
+
+fn draw_panel_frame(title: &str, y: f32, height: f32) {
+    draw_rectangle(PANEL_X, y, PANEL_WIDTH, height, BLACK);
+    draw_rectangle_lines(PANEL_X, y, PANEL_WIDTH, height, 2.0, WHITE);
+    draw_text(title, PANEL_X + PADDING, y + 30.0, TITLE_FONT_SIZE, WHITE);
 }
 
 fn centered_start(cell_indices: [i32; 4], area_size: f32) -> f32 {
