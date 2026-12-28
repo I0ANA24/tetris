@@ -10,7 +10,7 @@ use bag::PieceBag;
 use board::Board;
 use gravity::GravityTimer;
 use macroquad::prelude::*;
-use panel::draw_next_panel;
+use panel::{draw_next_panel, draw_score_panel};
 use piece::Piece;
 use score::Score;
 
@@ -70,9 +70,6 @@ async fn main() {
 
             let cleared_rows = board.clear_full_rows();
             score.add_cleared_rows(cleared_rows);
-            if cleared_rows > 0 {
-                println!("Score: {}", score.points());
-            }
 
             piece = Piece::new(next_kind);
             next_kind = bag.take_next();
@@ -82,6 +79,7 @@ async fn main() {
         board.draw();
         piece.draw();
         draw_next_panel(next_kind);
+        draw_score_panel(&score);
         next_frame().await;
     }
 }
