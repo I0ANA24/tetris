@@ -105,7 +105,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** `macroquad::rand`, shuffling, `VecDeque`
 
 ### 14. `feature/side-panel-next` ✅ *requirement*
-- [ ] Draw the upcoming piece in a panel to the right of the board
+- [x] Draw the upcoming piece in a panel to the right of the board
 - **Learn:** reusing drawing code, layout math
 
 ### 15. `feature/side-panel-score` ✅ *requirement*

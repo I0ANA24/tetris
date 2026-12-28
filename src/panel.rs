@@ -24,12 +24,39 @@ pub fn draw_next_panel(next_kind: TetrominoKind) {
         WHITE,
     );
 
-    let piece_x = PANEL_X + PADDING;
-    let piece_y = PANEL_Y + TITLE_HEIGHT;
+    let cells = next_kind.cells();
+    let piece_x = PANEL_X + centered_start(cells.map(|(col, _)| col), PANEL_WIDTH);
+    let piece_y = PANEL_Y
+        + TITLE_HEIGHT
+        + centered_start(cells.map(|(_, row)| row), PANEL_HEIGHT - TITLE_HEIGHT);
 
-    for (col, row) in next_kind.cells() {
+    for (col, row) in cells {
         let x = piece_x + col as f32 * CELL_SIZE;
         let y = piece_y + row as f32 * CELL_SIZE;
         draw_cell_at(x, y, next_kind.color());
+    }
+}
+
+fn centered_start(cell_indices: [i32; 4], area_size: f32) -> f32 {
+    let first = cell_indices.into_iter().min().unwrap_or(0);
+    let last = cell_indices.into_iter().max().unwrap_or(0);
+    let piece_size = (last - first + 1) as f32 * CELL_SIZE;
+
+    (area_size - piece_size) / 2.0 - first as f32 * CELL_SIZE
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pieces_of_different_widths_are_centered() {
+        assert_eq!(centered_start([0, 1, 0, 1], 180.0), 60.0); // O columns
+        assert_eq!(centered_start([0, 1, 2, 3], 180.0), 30.0); // I columns
+    }
+
+    #[test]
+    fn empty_space_before_the_piece_is_ignored() {
+        assert_eq!(centered_start([1, 1, 1, 1], 90.0), 0.0); // I rows
     }
 }
