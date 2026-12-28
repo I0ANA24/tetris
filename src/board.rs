@@ -4,9 +4,9 @@ use macroquad::prelude::*;
 pub const BOARD_WIDTH: usize = 10;
 const BOARD_HEIGHT: usize = 20;
 
-const CELL_SIZE: f32 = 30.0;
-const BOARD_X: f32 = 50.0;
-const BOARD_Y: f32 = 60.0;
+pub const CELL_SIZE: f32 = 30.0;
+pub const BOARD_X: f32 = 50.0;
+pub const BOARD_Y: f32 = 60.0;
 
 pub struct Board {
     cells: [[Option<Color>; BOARD_WIDTH]; BOARD_HEIGHT],
@@ -83,6 +83,10 @@ impl Board {
 pub fn draw_cell(col: i32, row: i32, color: Color) {
     let x = BOARD_X + col as f32 * CELL_SIZE;
     let y = BOARD_Y + row as f32 * CELL_SIZE;
+    draw_cell_at(x, y, color);
+}
+
+pub fn draw_cell_at(x: f32, y: f32, color: Color) {
     draw_rectangle(x, y, CELL_SIZE, CELL_SIZE, color);
     draw_rectangle_lines(x, y, CELL_SIZE, CELL_SIZE, 1.0, DARKGRAY);
 }

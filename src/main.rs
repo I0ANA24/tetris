@@ -1,6 +1,7 @@
 mod bag;
 mod board;
 mod gravity;
+mod panel;
 mod piece;
 mod score;
 mod tetromino;
@@ -9,10 +10,11 @@ use bag::PieceBag;
 use board::Board;
 use gravity::GravityTimer;
 use macroquad::prelude::*;
+use panel::draw_next_panel;
 use piece::Piece;
 use score::Score;
 
-const WINDOW_WIDTH: i32 = 700;
+const WINDOW_WIDTH: i32 = 800;
 const WINDOW_HEIGHT: i32 = 900;
 const SOFT_DROP_MULTIPLIER: f32 = 10.0;
 
@@ -79,6 +81,7 @@ async fn main() {
         clear_background(DARKGRAY);
         board.draw();
         piece.draw();
+        draw_next_panel(next_kind);
         next_frame().await;
     }
 }
