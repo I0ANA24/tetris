@@ -71,7 +71,11 @@ async fn main() {
             let cleared_rows = board.clear_full_rows();
             score.add_cleared_rows(cleared_rows);
             if cleared_rows > 0 {
-                println!("Score: {}", score.points());
+                println!(
+                    "Score: {}, lines: {}",
+                    score.points(),
+                    score.total_cleared_rows()
+                );
             }
 
             piece = Piece::new(next_kind);
