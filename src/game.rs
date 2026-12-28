@@ -113,6 +113,10 @@ impl Game {
 
         self.piece = Piece::new(self.next_kind);
         self.next_kind = self.bag.take_next();
+
+        if !self.board.is_valid_position(&self.piece) {
+            self.state = GameState::GameOver;
+        }
     }
 }
 
@@ -160,5 +164,24 @@ mod tests {
         game.toggle_pause();
 
         assert_eq!(game.state, GameState::GameOver);
+    }
+
+    #[test]
+    fn game_is_over_when_the_new_piece_does_not_fit() {
+        let mut game = Game::new();
+
+        game.lock_and_spawn_next(); // locks the first piece where it spawned
+
+        assert_eq!(game.state, GameState::GameOver);
+    }
+
+    #[test]
+    fn game_continues_when_the_new_piece_fits() {
+        let mut game = Game::new();
+        while game.piece.try_move(Piece::move_down, &game.board) {}
+
+        game.lock_and_spawn_next();
+
+        assert_eq!(game.state, GameState::Playing);
     }
 }

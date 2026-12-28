@@ -125,7 +125,7 @@ Each feature is a separate branch, merged into `main` through a pull request.
 - **Learn:** stopping updates while drawing still runs
 
 ### 18. `feature/game-over-restart`
-- [ ] Game over when a new piece can't spawn
+- [x] Game over when a new piece can't spawn
 - [ ] `R` starts a new game
 - **Learn:** resetting state cleanly (`Game::new()`)
 
