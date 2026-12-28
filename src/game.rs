@@ -50,6 +50,10 @@ impl Game {
             self.toggle_pause();
         }
 
+        if self.state == GameState::GameOver && is_key_pressed(KeyCode::R) {
+            *self = Game::new();
+        }
+
         self.update_piece();
     }
 
